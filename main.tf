@@ -10,6 +10,14 @@ resource "azurerm_managed_application" "managed_applications" {
   parameter_values            = each.value.parameter_values
   tags                        = each.value.tags
 
+  dynamic "identity" {
+    for_each = each.value.identity != null ? [each.value.identity] : []
+    content {
+      identity_ids = identity.value.identity_ids
+      type         = identity.value.type
+    }
+  }
+
   dynamic "plan" {
     for_each = each.value.plan != null ? [each.value.plan] : []
     content {

@@ -11,6 +11,9 @@ Optional:
     - application_definition_id
     - parameter_values
     - tags
+    - identity (block):
+        - identity_ids (optional)
+        - type (required)
     - plan (block):
         - name (required)
         - product (required)
@@ -28,6 +31,10 @@ EOT
     application_definition_id   = optional(string)
     parameter_values            = optional(string)
     tags                        = optional(map(string))
+    identity = optional(object({
+      identity_ids = optional(set(string))
+      type         = string
+    }))
     plan = optional(object({
       name           = string
       product        = string
