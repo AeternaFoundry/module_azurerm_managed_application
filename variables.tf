@@ -20,6 +20,11 @@ Optional:
         - promotion_code (optional)
         - publisher (required)
         - version (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -41,6 +46,12 @@ EOT
       promotion_code = optional(string)
       publisher      = string
       version        = string
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
 }
